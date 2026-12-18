@@ -7,11 +7,11 @@ on:
 
 jobs:
   check:
-    runs-on: ${{ matrix.os }}
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/image=ubuntu22-full-x64
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-20.04 ]
+        os: [ ubuntu-22.04 ]
         python-version: [ 3.11 ]
 
     steps:
@@ -37,7 +37,7 @@ jobs:
 
   docker_build_push:
     needs: [ check ]
-    runs-on: ubuntu-latest
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     steps:
       - name: Checkout
         uses: actions/checkout@v3
